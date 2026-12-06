@@ -1,8 +1,23 @@
 __pycache__/
 *.py[cod]
 .venv/
-desktop.ini
-Thumbs.db
+.vscode/
+.idea/
 .env
 .env.*
 !.env.example
+
+# 终极拦截（位于全部 ! 规则之后，确保 OS 垃圾、临时备份与冲突副本永不穿透）
+desktop.ini
+Thumbs.db
+ehthumbs.db
+.DS_Store
+*.tmp
+*.bak
+*.old
+*.orig
+*.swp
+~$*
+* (1)*
+* (2)*
+*.log
