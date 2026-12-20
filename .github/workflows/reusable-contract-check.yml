@@ -39,8 +39,9 @@ jobs:
           token: ${{ secrets.QINGMOU_CI_PAT || secrets.CONTRACT_READ_TOKEN || github.token }}
           path: .central_prd
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            contracts
+            contracts/
             standards/contracts.py
             standards/requirements-contracts.txt
 
