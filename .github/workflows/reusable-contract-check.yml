@@ -42,7 +42,7 @@ jobs:
           sparse-checkout: |
             contracts
             standards/contracts.py
-            standards/requirements.txt
+            standards/requirements-contracts.txt
 
       - name: 配置 Python 3.12 运行环境
         uses: actions/setup-python@v5
@@ -50,7 +50,7 @@ jobs:
           python-version: "3.12"
 
       - name: 安装契约校验依赖
-        run: python -m pip install -r .central_prd/standards/requirements.txt
+        run: python -m pip install -r .central_prd/standards/requirements-contracts.txt
 
       - name: 执行契约静态对齐与 OpenAPI 引用检查
         run: |

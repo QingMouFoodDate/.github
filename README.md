@@ -23,7 +23,7 @@
 - **主页源码**：[`profile/README.md`](profile/README.md)
 - **线上主页**：[github.com/QingMouFoodDate](https://github.com/QingMouFoodDate)
 - **八仓协同范围**：服务于 `.github`、`ProjectPRD`、`InferPlatform`、`ModelTrain`、`data`、`WebClient`、`WxClient`、`MobileClient` 八仓体系；工作区边界与门禁规程以 `ProjectPRD/standards/工作区规范.md` 为单一事实源，研发里程碑与阶段进展见 `ProjectPRD/开发路线.md`。
-- **可复用契约工作流**：[reusable-contract-check.yml](.github/workflows/reusable-contract-check.yml)，供 `ProjectPRD`、`InferPlatform`、`WebClient` 等仓库在 GitHub Actions 中统一调用 `contracts.py` 进行跨语言契约校验。
+- **可复用契约工作流**：[reusable-contract-check.yml](.github/workflows/reusable-contract-check.yml)，使用轻量依赖清单 `ProjectPRD/standards/requirements-contracts.txt` 统一调用 `contracts.py` 进行跨语言契约校验与离线 Schema 核验。
 
 ---
 
