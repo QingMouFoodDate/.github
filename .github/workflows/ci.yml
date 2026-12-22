@@ -1,0 +1,27 @@
+name: 组织工作流语法与卫生检查
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  yaml-lint:
+    name: YAML 语法与工作流结构校验
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -B -m pip install "PyYAML>=6.0,<7"
+      - name: 解析全部工作流 YAML
+        run: |
+          python -B -c "import pathlib, yaml; files=sorted(pathlib.Path('.').rglob('*.yml'))+sorted(pathlib.Path('.').rglob('*.yaml')); assert files; [yaml.safe_load(p.read_text(encoding='utf-8')) for p in files]; print(f'YAML OK: {len(files)} file(s)')"
